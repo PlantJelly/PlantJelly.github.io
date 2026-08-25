@@ -1,0 +1,447 @@
+<title>배성민 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF0F3;
+    --surface: #FFFFFF;
+    --surface-alt: #E4E7EC;
+    --ink: #14181F;
+    --ink-soft: #4B5565;
+    --ink-faint: #7C8593;
+    --border: #D8DCE3;
+    --accent: #9C6B12;
+    --accent-ink: #6B4A0C;
+    --accent-soft: #F2E6D0;
+    --ok: #2A7A54;
+    --shadow: 0 1px 2px rgba(20,24,31,0.04), 0 8px 24px rgba(20,24,31,0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12141A;
+      --surface: #1A1D25;
+      --surface-alt: #232732;
+      --ink: #E9EBF0;
+      --ink-soft: #A7AFBD;
+      --ink-faint: #6E7683;
+      --border: #2B303B;
+      --accent: #E3B341;
+      --accent-ink: #F4D488;
+      --accent-soft: #332A16;
+      --ok: #52C88C;
+      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 12px 32px rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12141A;
+    --surface: #1A1D25;
+    --surface-alt: #232732;
+    --ink: #E9EBF0;
+    --ink-soft: #A7AFBD;
+    --ink-faint: #6E7683;
+    --border: #2B303B;
+    --accent: #E3B341;
+    --accent-ink: #F4D488;
+    --accent-soft: #332A16;
+    --ok: #52C88C;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 12px 32px rgba(0,0,0,0.4);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Sans 3", "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+  a { color: inherit; }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 72px 24px 100px; }
+
+  /* ── Hero ───────────────────────────────────────── */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px 5px 10px;
+    box-shadow: var(--shadow);
+  }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent);
+  }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(36px, 6vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 20px 0 10px;
+    text-wrap: balance;
+  }
+  .role {
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin: 0 0 4px;
+  }
+  .tagline {
+    font-size: 19px;
+    color: var(--ink);
+    max-width: 56ch;
+    margin: 18px 0 28px;
+    text-wrap: balance;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .pillink {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--ink-soft);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .pillink:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+  /* ── Section headings ───────────────────────────── */
+  .section { margin-top: 64px; }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 26px;
+    margin: 0 0 20px;
+    letter-spacing: -0.005em;
+  }
+  .lede-p { color: var(--ink-soft); max-width: 68ch; }
+
+  /* ── Infra banner ───────────────────────────────── */
+  .infra-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 20px;
+  }
+  .infra-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 18px;
+  }
+  .stat-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label { font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
+  .infra-note {
+    font-size: 14px;
+    color: var(--ink-soft);
+    border-top: 1px dashed var(--border);
+    padding-top: 16px;
+  }
+  .infra-note strong { color: var(--ink); }
+
+  /* ── Skills ─────────────────────────────────────── */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 11px;
+    color: var(--ink-soft);
+  }
+
+  /* ── Projects ───────────────────────────────────── */
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 30px 26px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .project-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 21px;
+  }
+  .project-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  .badge.result { color: var(--accent-ink); border-color: var(--accent-soft); background: var(--accent-soft); }
+  .project-summary { color: var(--ink-soft); margin: 10px 0 16px; max-width: 68ch; }
+  .project ul { margin: 0 0 16px; padding-left: 20px; }
+  .project li { margin-bottom: 7px; color: var(--ink); }
+  .project li::marker { color: var(--ink-faint); }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    background: var(--surface-alt);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--ink-soft);
+  }
+  .project-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .repo-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--accent-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .repo-link:hover { text-decoration: underline; }
+  .pending { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-faint); }
+
+  .shot-placeholder {
+    margin-top: 4px;
+    border: 1.5px dashed var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 13px;
+    background: var(--surface-alt);
+  }
+
+  /* ── Footer ─────────────────────────────────────── */
+  footer {
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  footer .fmeta { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-faint); }
+</style>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <h1>배성민</h1>
+  <p class="role">한국폴리텍대학교 성남캠퍼스 인공지능소프트웨어과</p>
+  <p class="tagline">만들고 끝나지 않고, 오래 운영되게 만드는 백엔드 엔지니어입니다.</p>
+  <div class="contact-row">
+    <a class="pillink" href="mailto:rmfprm2@naver.com">rmfprm2@naver.com</a>
+    <a class="pillink" href="https://github.com/PlantJelly" target="_blank" rel="noopener">github.com/PlantJelly</a>
+  </div>
+
+  <!-- About -->
+  <div class="section">
+    <p class="lede-p">
+      자동화 봇, 데이터 분석 도구, 개인 서버 등을 스스로 기획하고 운영하며 반년 넘게 장애 대응과 서비스 운영을 직접 맡아왔습니다.
+      코드를 짜는 일과, 그 코드가 오래 문제없이 돌아가게 만드는 일은 다른 역량이라고 생각합니다.
+    </p>
+  </div>
+
+  <!-- Infra -->
+  <div class="section">
+    <p class="eyebrow">Infrastructure</p>
+    <h2>인프라 직접 운영 중</h2>
+    <div class="infra-banner">
+      <div class="infra-stats">
+        <div>
+          <div class="stat-num">19</div>
+          <div class="stat-label">운영 중인 서비스</div>
+        </div>
+        <div>
+          <div class="stat-num">~100%</div>
+          <div class="stat-label">가동률</div>
+        </div>
+        <div>
+          <div class="stat-num">4 / 24</div>
+          <div class="stat-label">OCPU / RAM(GB)</div>
+        </div>
+        <div>
+          <div class="stat-num">6+</div>
+          <div class="stat-label">운영 개월 수</div>
+        </div>
+      </div>
+      <p class="infra-note">
+        Oracle Cloud 무료 티어 위에 Nginx Proxy Manager · Portainer · Uptime-Kuma로 리버스 프록시·SSL·모니터링을 구성해 운영 중입니다.
+        SSH 장애는 Cloud Shell로, SSL 발급 실패는 DNS-01 챌린지로 전환해 직접 복구했습니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <p class="eyebrow">Stack</p>
+    <h2>기술 스택</h2>
+    <div class="chips">
+      <span class="chip">Java</span>
+      <span class="chip">Spring MVC</span>
+      <span class="chip">MyBatis</span>
+      <span class="chip">Python</span>
+      <span class="chip">FastAPI</span>
+      <span class="chip">Oracle DB</span>
+      <span class="chip">Docker</span>
+      <span class="chip">Streamlit</span>
+      <span class="chip">KoNLPy</span>
+      <span class="chip">Nginx Proxy Manager</span>
+      <span class="chip">Oracle Cloud</span>
+      <span class="chip">Git</span>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="section">
+    <p class="eyebrow">Projects</p>
+    <h2>프로젝트</h2>
+
+    <!-- NYPC -->
+    <div class="project" id="nypc">
+      <div class="project-head">
+        <span class="project-title">대전 전략 AI — NYPC</span>
+        <div class="project-badges">
+          <span class="badge result">1,603팀 중 104위 · 상위 6%</span>
+          <span class="badge">2인 팀</span>
+        </div>
+      </div>
+      <p class="project-summary">
+        200턴 동안 경제·전투를 함께 운영해 상대 본부를 파괴하는 2인 대전 전략 AI. 턴당 100ms 제한 때문에 C++로 개발했습니다.
+      </p>
+      <ul>
+        <li>규칙 기반 방식의 한계를 진단하고, 매 턴 시뮬레이션 후 최적의 수를 고르는 롤아웃 방식으로 전환</li>
+        <li>샘플봇 과적합을 발견해 공격형·방어형 전략을 병렬 개발, 서로 겨루게 하며 개선</li>
+      </ul>
+      <div class="project-tags"><span class="tag">C++</span><span class="tag">시뮬레이션</span><span class="tag">알고리즘</span></div>
+      <div class="project-links">
+        <span class="pending">GitHub 정리 중 — 팀원 코드(JS/)는 제외하고 본인 구현 코드만 공개 예정</span>
+      </div>
+    </div>
+
+    <!-- text_data_crawler -->
+    <div class="project" id="steam-review">
+      <div class="project-head">
+        <span class="project-title">Steam 리뷰 감성분석 포털</span>
+        <div class="project-badges">
+          <span class="badge result">리뷰 약 115만 건</span>
+        </div>
+      </div>
+      <p class="project-summary">
+        Steam 리뷰를 수집·전처리해 감성분석 결과를 대시보드로 보여주는 포털입니다.
+      </p>
+      <ul>
+        <li>정렬 기준 변경으로 중복 수집 문제 해결, 가변 슬립(sleep)으로 API 제한 완화</li>
+        <li>KoNLPy·Kiwi 형태소 분석 + Streamlit 대시보드 구현</li>
+      </ul>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">KoNLPy</span><span class="tag">크롤링</span></div>
+      <div class="project-links">
+        <a class="repo-link" href="https://github.com/PlantJelly/text_data_crawler" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <div class="shot-placeholder">스크린샷 추가 예정 — 발표자료(PPT) 속 대시보드 화면 캡처 활용 가능</div>
+    </div>
+
+    <!-- Teamfind -->
+    <div class="project" id="teamfind">
+      <div class="project-head">
+        <span class="project-title">Teamfind — 팀 매칭 플랫폼</span>
+        <div class="project-badges">
+          <span class="badge">3중 로그인 통합</span>
+        </div>
+      </div>
+      <p class="project-summary">
+        Spring MVC + MyBatis + Oracle DB 기반 팀 매칭 플랫폼. 세션·카카오·얼굴인식 로그인을 하나로 통합했습니다.
+      </p>
+      <ul>
+        <li>MediaPipe 대신 신원 구분이 가능한 InsightFace(ArcFace) 임베딩 방식으로 얼굴 인식 로그인 구현</li>
+        <li>얼굴 인식은 Python(FastAPI) 서버로 분리해 REST API로 연동</li>
+      </ul>
+      <div class="project-tags"><span class="tag">Java</span><span class="tag">Spring MVC</span><span class="tag">MyBatis</span><span class="tag">Oracle DB</span><span class="tag">FastAPI</span></div>
+      <div class="project-links">
+        <a class="repo-link" href="https://github.com/PlantJelly/Teamfind" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <div class="shot-placeholder">스크린샷 추가 예정 — 로그인 화면, 팀 목록, 얼굴 인식 등록 화면</div>
+    </div>
+
+    <!-- security_hub -->
+    <div class="project" id="security-hub">
+      <div class="project-head">
+        <span class="project-title">security_hub — 피싱 방지 앱</span>
+        <div class="project-badges">
+          <span class="badge">3인 팀</span>
+        </div>
+      </div>
+      <p class="project-summary">
+        URL 피싱 위험도를 분석하고, 의심스러운 링크를 Docker 샌드박스에서 안전하게 미리 열어보는 3인 팀 앱입니다.
+      </p>
+      <ul>
+        <li>Docker 기반 샌드박스 격리 실행 환경 구성을 주로 담당, 백엔드 개발에도 일부 참여</li>
+        <li>브랜치 충돌 문제를 Slack 사전 공유 + PR 병합 방식으로 바꿔 해결</li>
+      </ul>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Flutter</span></div>
+      <div class="project-links">
+        <a class="repo-link" href="https://github.com/gusn9719/security_hub" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span class="fmeta">배성민 · rmfprm2@naver.com</span>
+    <span class="fmeta">github.com/PlantJelly</span>
+  </footer>
+
+</div>
