@@ -293,6 +293,37 @@
   .repo-link:hover { text-decoration: underline; }
   .pending { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-faint); }
 
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .toc-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease;
+  }
+  .toc-card:hover { border-color: var(--accent); }
+  .toc-title {
+    display: block;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .toc-stack {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+
   .shot-placeholder {
     margin-top: 4px;
     border: 1.5px dashed var(--border);
@@ -356,12 +387,28 @@
     <a class="pillink" href="https://github.com/PlantJelly" target="_blank" rel="noopener">github.com/PlantJelly</a>
   </div>
 
-  <!-- About -->
+  <!-- Projects TOC -->
   <div class="section">
-    <p class="lede-p">
-      자동화 봇, 데이터 분석 도구, 개인 서버 등을 스스로 기획하고 운영하며 반년 넘게 장애 대응과 서비스 운영을 직접 맡아왔습니다.
-      코드를 짜는 일과, 그 코드가 오래 문제없이 돌아가게 만드는 일은 다른 역량이라고 생각합니다.
-    </p>
+    <p class="eyebrow">Projects Index</p>
+    <h2>프로젝트 목차</h2>
+    <div class="toc-grid">
+      <a class="toc-card" href="#nypc">
+        <span class="toc-title">대전 전략 AI — NYPC</span>
+        <span class="toc-stack">C++ · 시뮬레이션</span>
+      </a>
+      <a class="toc-card" href="#steam-review">
+        <span class="toc-title">Steam 리뷰 감성분석 포털</span>
+        <span class="toc-stack">Python · Streamlit · KoNLPy</span>
+      </a>
+      <a class="toc-card" href="#teamfind">
+        <span class="toc-title">Teamfind — 팀 매칭 플랫폼</span>
+        <span class="toc-stack">Java · Spring MVC · MyBatis</span>
+      </a>
+      <a class="toc-card" href="#security-hub">
+        <span class="toc-title">security_hub — 피싱 방지 앱</span>
+        <span class="toc-stack">Python · FastAPI · Docker · Flutter</span>
+      </a>
+    </div>
   </div>
 
   <!-- Infra -->
@@ -383,8 +430,8 @@
           <div class="stat-label">OCPU / RAM(GB)</div>
         </div>
         <div>
-          <div class="stat-num">4+</div>
-          <div class="stat-label">운영 개월 수</div>
+          <div class="stat-num">4</div>
+          <div class="stat-label">개월째 운영</div>
         </div>
       </div>
       <p class="infra-note">
