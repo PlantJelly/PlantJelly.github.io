@@ -401,7 +401,7 @@
         <span class="toc-stack">Java · Spring MVC · MyBatis</span>
       </a>
       <a class="toc-card" href="#security-hub">
-        <span class="toc-title">security_hub — 피싱 방지 앱</span>
+        <span class="toc-title">Security Hub — 피싱 방지 앱</span>
         <span class="toc-stack">Python · FastAPI · Docker · Flutter</span>
       </a>
       <a class="toc-card" href="#steam-review">
@@ -482,16 +482,16 @@
       <div class="project-head">
         <span class="project-title">대전 전략 AI — NYPC</span>
         <div class="project-badges">
-          <span class="badge result">1,603팀 중 104위 · 상위 6%</span>
+          <span class="badge result">1,603팀 중 104위 · 상위 약 6%</span>
           <span class="badge">2인 팀</span>
         </div>
       </div>
       <p class="project-summary">
-        200턴 동안 경제·전투를 함께 운영해 상대 본부를 파괴하는 2인 대전 전략 AI. 턴당 100ms의 처리 시간 제한을 고려해 C++로 개발했습니다.
+        200턴 동안 경제·병력·거점·전투를 함께 운영해 상대 본부를 파괴하는 2인 대전 전략 AI. 턴당 100ms의 처리 시간 제한을 고려해 C++로 개발했습니다.
       </p>
       <ul>
-        <li>시뮬레이션(롤아웃) 안에서 값 하나만 바꿔도 모든 행동 계획의 점수가 동시에 흔들리는 문제를 발견해, 롤아웃 내부는 그대로 두고 시뮬레이션이 끝난 뒤 최종 선택 단계에서만 보정하는 방식으로 안정화</li>
-        <li>적의 훈련 속도를 일정하다고 가정한 모델이 몰아서 훈련하는 상대를 과대평가해 존재하지 않는 군대를 두려워하는 버그를 발견, 실제 관측된 훈련 속도(이동평균)로 캡을 씌워 해결</li>
+        <li>규칙 기반 전략이 샘플봇과 특정 상황에 맞춰지는 한계를 확인하고, 여러 전략 후보의 미래 상태를 시뮬레이션해 선택하는 Rollout 기반 의사결정 구조로 전환</li>
+        <li>팀원별 독립 코드베이스에서 서로 다른 전략을 개발해 자체 대전을 반복하고, 래더 경기 로그를 분석하며 전략 수정 → 대전 → 제출 → 분석 과정을 반복</li>
       </ul>
       <div class="project-tags"><span class="tag">C++</span><span class="tag">시뮬레이션</span><span class="tag">알고리즘</span></div>
       <div class="project-links">
@@ -508,12 +508,12 @@
         </div>
       </div>
       <p class="project-summary">
-        Spring MVC + MyBatis + Oracle DB 기반 팀 매칭 플랫폼. 세션·카카오·얼굴인식 로그인을 하나로 통합했습니다.
+        Spring MVC + MyBatis + Oracle DB 기반 팀 매칭 플랫폼. 세션·카카오·얼굴인식 로그인을 하나의 회원 세션으로 연결했습니다.
       </p>
       <ul>
         <li>팀 모집글 작성 → 지원 → 승인·거절 → 결과 알림까지 이어지는 팀 매칭 비즈니스 흐름 구현</li>
-        <li>초기 후보였던 MediaPipe는 얼굴 위치만 탐지할 뿐 신원 구분이 불가능하다는 걸 확인하고, 512차원 얼굴 임베딩과 코사인 유사도로 신원을 구분하는 InsightFace(ArcFace) 방식으로 전환</li>
-        <li>얼굴 인식 로직을 Java 서버에 얹지 않고 Python(FastAPI) 서버로 분리해 REST API로 연동, 언어별 강점 있는 라이브러리를 그대로 활용하도록 구조 분리</li>
+        <li>MediaPipe가 얼굴 랜드마크 검출에는 적합하지만 사용자 식별에는 한계가 있음을 확인하고, 512차원 얼굴 임베딩과 코사인 유사도를 사용하는 InsightFace(ArcFace) 방식으로 전환</li>
+        <li>얼굴 인식 기능을 Python/FastAPI 서버로 분리하고 Spring 백엔드와 REST API로 연동해 Java와 Python 생태계의 라이브러리를 함께 활용</li>
       </ul>
       <div class="project-tags"><span class="tag">Java</span><span class="tag">Spring MVC</span><span class="tag">MyBatis</span><span class="tag">Oracle DB</span><span class="tag">FastAPI</span></div>
       <div class="project-links">
@@ -534,22 +534,25 @@
     <!-- security_hub -->
     <div class="project" id="security-hub">
       <div class="project-head">
-        <span class="project-title">security_hub — 피싱 방지 앱</span>
+        <span class="project-title">Security Hub — 피싱 방지 앱</span>
         <div class="project-badges">
           <span class="badge">3인 팀</span>
         </div>
       </div>
       <p class="project-summary">
-        URL 피싱 위험도를 분석하고, 의심스러운 링크를 Docker 샌드박스에서 안전하게 미리 열어보는 3인 팀 앱입니다.
+        URL 피싱 위험도를 분석하고, 의심스러운 링크를 Docker 샌드박스에서 안전하게 확인할 수 있도록 만든 3인 팀 앱입니다.
       </p>
       <ul>
-        <li>Playwright로 띄운 격리 브라우저를 Docker 컨테이너 안에서 실행해, 의심 URL을 실제로 열어봐도 호스트 시스템은 안전하게 격리되도록 샌드박스 환경 구성을 주로 담당, 백엔드 개발에도 일부 참여</li>
-        <li>작업 전 공유 없이 각자 작업하다 보니 브랜치 충돌이 잦았던 문제를, 작업 전 Slack 공유 + PR 병합 방식으로 프로세스를 바꿔 해결</li>
+        <li>Docker 컨테이너 기반의 격리된 Chromium 실행 환경을 구성해 의심 URL을 실제 기기·호스트와 분리된 환경에서 확인할 수 있도록 구현하고, Python 백엔드 개발에도 일부 참여</li>
+        <li>작업 전 공유 없이 각자 수정하면서 반복되던 브랜치·인터페이스 충돌을 작업 범위 사전 공유 + 브랜치 분리 + PR 병합 방식으로 개선</li>
       </ul>
       <div class="project-tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Flutter</span></div>
       <div class="project-shots">
         <figure>
-          <video controls playsinline preload="metadata" src="https://raw.githubusercontent.com/gusn9719/security_hub/main/docs/demo_suspicious_url_direct_browse.mp4"></video>
+          <video controls playsinline preload="metadata">
+            <source src="https://raw.githubusercontent.com/gusn9719/security_hub/main/docs/demo_suspicious_url_direct_browse.mp4" type="video/mp4">
+            <a href="https://github.com/gusn9719/security_hub/blob/main/docs/demo_suspicious_url_direct_browse.mp4" target="_blank" rel="noopener">시연 영상 열기</a>
+          </video>
           <figcaption>의심 URL 직접 접속 시연 — Docker 샌드박스 격리 환경</figcaption>
         </figure>
       </div>
@@ -567,10 +570,10 @@
         </div>
       </div>
       <p class="project-summary">
-        Steam 리뷰를 수집·전처리해 감성분석 결과를 대시보드로 보여주는 포털입니다.
+        Steam 게임 리뷰를 수집·전처리하고 감성 및 키워드 분석 결과를 Streamlit 대시보드로 보여주는 프로젝트입니다.
       </p>
       <ul>
-        <li>대량 수집 중 429 응답과 중복 수집 문제에 대응해 최신순(recent) 정렬, 가변 backoff, 진행 상태 저장을 적용해 중단 후에도 이어서 수집할 수 있도록 개선</li>
+        <li>대량 수집 중 발생한 중복 수집과 API 429 제한에 대응해 최신순(recent) 정렬, 가변 backoff, 진행 상태 저장을 적용하고 중단 후 재개가 가능한 수집 흐름으로 개선</li>
         <li>voted_up을 학습 라벨로 사용한 양방향 LSTM 감성 분류 결과를 사전 계산하고, Kiwi 형태소 분석 결과를 캐싱해 대시보드의 반복 연산을 줄임</li>
       </ul>
       <div class="project-tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">KoNLPy</span><span class="tag">Kiwi</span><span class="tag">TensorFlow</span></div>
